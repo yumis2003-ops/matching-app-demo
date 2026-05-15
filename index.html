@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetaMatch - Authentic Matching App</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fonts: Fallback to Montserrat and Noto Sans JP -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <header class="top-nav">
+      <div class="logo">MeMatch</div>
+      <div class="pill-tabs">
+        <button class="button-pill-tab button-pill-tab-active">Discover</button>
+        <button class="button-pill-tab">Matches</button>
+      </div>
+      <button class="button-icon-circular"><i class="fa-solid fa-filter"></i></button>
+    </header>
+
+    <main class="card-stack" id="card-stack">
+      <!-- Cards will be injected by JS -->
+    </main>
+
+    <main class="matches-list-container" id="matches-list-container" style="display: none;">
+      <h3 style="padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-md); color: var(--ink-deep);">Your Matches</h3>
+      <div class="matches-list" id="matches-list">
+        <!-- Matches will be listed here -->
+      </div>
+    </main>
+
+    <footer class="action-bar" id="action-bar">
+      <button class="action-button pass-button" id="btn-pass"><i class="fa-solid fa-xmark"></i></button>
+      <button class="action-button super-button" id="btn-super"><i class="fa-solid fa-star"></i></button>
+      <button class="action-button like-button" id="btn-like"><i class="fa-solid fa-heart"></i></button>
+    </footer>
+
+    <div class="match-overlay" id="match-overlay">
+      <div class="match-content">
+        <h2 class="match-title">It's a Match!</h2>
+        <p class="match-subtitle">You and <span id="match-name">Someone</span> liked each other.</p>
+        <div class="match-avatars">
+          <img src="" id="my-avatar" alt="You">
+          <img src="" id="their-avatar" alt="Them">
+        </div>
+        <button class="button-buy-cta" id="btn-message">Send a Message</button>
+        <button class="button-secondary" id="btn-keep-swiping">Keep Swiping</button>
+      </div>
+    </div>
+
+    <div class="chat-overlay" id="chat-overlay">
+      <header class="chat-header">
+        <button class="button-icon-circular" id="btn-close-chat"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="chat-partner-info">
+          <img src="" id="chat-partner-avatar" alt="Partner">
+          <span class="chat-partner-name" id="chat-partner-name">Name</span>
+        </div>
+        <button class="button-icon-circular"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+      </header>
+      <div class="chat-messages" id="chat-messages">
+        <!-- Messages will appear here -->
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" class="text-input" placeholder="メッセージを入力...">
+        <button class="button-icon-circular" id="btn-send-message"
+          style="background-color: var(--primary); color: white; border: none;"><i
+            class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
